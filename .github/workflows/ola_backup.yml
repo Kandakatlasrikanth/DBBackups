@@ -1,4 +1,4 @@
-name: Ola Hallengren Backup 1
+name: Ola Hallengren Backup Updated
 
 on:
   workflow_dispatch:
@@ -53,4 +53,4 @@ jobs:
           Write-Host "Backup Type : $BackupType"
           # run Powershell script
           $scriptPath = Join-Path -Path $env:GITHUB_WORKSPACE -ChildPath "ansible\Backup.ps1"
-          & $scriptPath -BackupType LOG
+          & $scriptPath -BackupType $BackupType
