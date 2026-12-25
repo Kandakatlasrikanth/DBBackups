@@ -24,7 +24,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Run Ola Hallengren Backup
         shell: powershell
         env:
