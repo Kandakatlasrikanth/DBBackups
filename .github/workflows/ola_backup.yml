@@ -24,6 +24,23 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Create Ansible Inventory
+        shell: powershell
+        run: |
+           @"
+           [windows]
+           SWATHI ansible_host=192.168.1.2
+           SANVIKA ansible_host=192.168.1.3
+
+           [windows:vars]
+           ansible_user=Administrator
+           ansible_password=Kanth*143#
+           ansible_connection=winrm
+           ansible_winrm_transport=ntlm
+           ansible_port=5985
+           ansible_winrm_server_cert_validation=ignore
+           "@ | Set-Content .\ansible\inventory.ini
       - name: Run Ola Hallengren Backup
         shell: powershell
         env:

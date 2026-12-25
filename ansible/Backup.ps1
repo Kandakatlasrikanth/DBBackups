@@ -8,7 +8,7 @@ $Password = 'Kanth*143#'
 $Creds = New-Object System.Management.Automation.PSCredential($User, (ConvertTo-SecureString $Password -AsPlainText -Force))
 $ServerInstances = '192.168.1.2', '192.168.1.3'
 foreach ( $ServerInstance in $ServerInstances){
-invoke-command -ComputerName $ServerInstance -Credential $Creds -ScriptBlock {
+invoke-command -ComputerName $ServerInstance  -ScriptBlock {
 $BackupDirectory = "C:\SQLBackups"
 $LogFile = "C:\SQLBackups\BackupLog.txt"
 $query = @"
