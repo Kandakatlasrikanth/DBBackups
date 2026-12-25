@@ -1,8 +1,11 @@
 param(
-    [ValidateSet("FULL","DIFF","LOG")]
+    [ValidateSet("FULL", "DIFF", "LOG")]
     [string]$BackupType 
 )
 
+$ServerInstances = 'SWATHI', 'SANVIKA'
+foreach ( $ServerInstance in $ServerInstances){
+invoke-command -ComputerName $ServerInstance -ScriptBlock {
 $BackupDirectory = "C:\SQLBackups"
 $LogFile = "C:\SQLBackups\BackupLog.txt"
 $query = @"
@@ -17,10 +20,11 @@ EXEC master.dbo.DatabaseBackup
 "@
 
 $Result =Invoke-Sqlcmd `
-    -ServerInstance "localhost" `
+    -ServerInstance $ServerInstance `
     -Database master `
     -Query $query `
     -Verbose  4>&1
 
 $Result |out-string|out-file $LogFile -Append
-
+}
+}
