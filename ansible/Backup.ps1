@@ -4,8 +4,8 @@ param(
 )
 
 $User ='TESTSREE\ADMINISTRATOR'
-$Password = 'Kanth*143#'
-$Creds = New-Object System.Management.Automation.PSCredential($User, (ConvertTo-SecureString $Password -AsPlainText -Force))
+$Password =ConvertTo-SecureString 'Kanth*143#' -AsPlainText -Force 
+$Creds = New-Object System.Management.Automation.PSCredential($User, $Password)
 $ServerInstances = '192.168.1.2', '192.168.1.3'
 foreach ( $ServerInstance in $ServerInstances){
 invoke-command -ComputerName $ServerInstance -Credential $Creds -ScriptBlock {
