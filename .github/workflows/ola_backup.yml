@@ -19,20 +19,11 @@ on:
 
 jobs:
   ola-backup:
-    runs-on: windows-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Configure WinRM TrustedHosts
-        shell: powershell
-        run: |
-          Set-Item WSMan:\localhost\Client\TrustedHosts `
-          -Value "192.168.1.2,192.168.1.3" `
-           -Force
-
-          Get-Item WSMan:\localhost\Client\TrustedHosts
       - name: Run Ola Hallengren Backup
         shell: powershell
         env:
