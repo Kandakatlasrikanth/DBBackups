@@ -1,5 +1,5 @@
+
 param(
-    [ValidateSet("FULL", "DIFF", "LOG")]
     [string]$BackupType 
 )
 
@@ -15,7 +15,7 @@ $query = @"
 EXEC master.dbo.DatabaseBackup
     @Databases = 'USER_DATABASES',
     @Directory = '$BackupDirectory',
-    @BackupType = '$BackupType',
+    @BackupType = '$using:BackupType',
     @Verify = 'Y',
     @CleanupTime = 168,
     @CheckSum = 'Y',
