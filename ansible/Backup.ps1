@@ -1,11 +1,10 @@
 param(
-    [ValidateSet("FULL", "DIFF", "LOG")]
+    [ValidateSet("FULL","DIFF","LOG")]
     [string]$BackupType 
 )
 
-$ServerInstance = "localhost"
 $BackupDirectory = "C:\SQLBackups"
-
+$LogFile = "C:\SQLBackups\BackupLog.txt"
 $query = @"
 EXEC master.dbo.DatabaseBackup
     @Databases = 'USER_DATABASES',
@@ -18,9 +17,10 @@ EXEC master.dbo.DatabaseBackup
 "@
 
 $Result =Invoke-Sqlcmd `
-    -ServerInstance $ServerInstance `
+    -ServerInstance "localhost" `
     -Database master `
     -Query $query `
     -Verbose  4>&1
 
 $Result |out-string|out-file $LogFile -Append
+
