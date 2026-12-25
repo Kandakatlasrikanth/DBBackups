@@ -3,7 +3,7 @@ param(
     [string]$BackupType 
 )
 
-$ServerInstances = 'SWATHI', 'SANVIKA'
+$ServerInstances = '192.168.1.2', '192.168.1.3'
 foreach ( $ServerInstance in $ServerInstances){
 invoke-command -ComputerName $ServerInstance -ScriptBlock {
 $BackupDirectory = "C:\SQLBackups"
