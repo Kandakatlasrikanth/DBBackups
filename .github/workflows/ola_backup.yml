@@ -24,6 +24,22 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      
+      - name: Configure WinRM
+        shell: powershell
+        run: |
+         $Current = (Get-Item WSMan:\localhost\Client\TrustedHosts).Value
+
+          $Hosts = @($Current -split ',' | Where-Object { $_ })
+          $Hosts += "192.168.1.2"
+          $Hosts += "192.168.1.3"
+
+          $Hosts = $Hosts | Select-Object -Unique
+
+          Set-Item WSMan:\localhost\Client\TrustedHosts `
+            -Value ($Hosts -join ',') -Force
+
+          Get-Item WSMan:\localhost\Client\TrustedHosts
       - name: Run Ola Hallengren Backup
         shell: powershell
         env:
